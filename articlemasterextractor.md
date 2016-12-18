@@ -19,7 +19,7 @@ The ArticleMasterExtractor bundles several tools into one pipeline module in ord
 * used language
 
 ##Architecture  
-![ArticleMasterExtractor class diagram](/fhamborg/newsplease/wiki/assets/draw.io/km4-article-extrator-class-diagram.png)
+![ArticleMasterExtractor class diagram](https://cloud.githubusercontent.com/assets/18700166/21295088/ae0fd27e-c54d-11e6-856a-3f9a0e36735f.png)
 
 ###Extractor  
 This is the main class of the module. Based on the Array passed at initialization, it initializes the extractors, a `Cleaner` and a `Comparer`.
