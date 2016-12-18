@@ -110,7 +110,7 @@ To use this module you have to enter the address, the used port and if needed yo
  * Functionality:  
 This Modules stores the extracted data in a given MySQL or MariaDB database. It manages two separate tables, one for current articles and one to archive previous versions of updated articles:  
 
-    ![MySQL er diagram](./assets/draw.io/MySQL-er-diagram.png)
+    ![MySQL er diagram](https://cloud.githubusercontent.com/assets/18700166/21295089/ae10b478-c54d-11e6-8a03-3a6bd5dd8aa8.png)
 
  * Configuration:  
 To use this module you have to enter the address, the used port and if needed your user credentials into the [MySQL section](configuration#markdown-header-mysql) of `newscrawler.cfg`. There is also a setup script [`init-db.sql`](developer-guide#markdown-header-files) for a convenient creation of the used tables.
