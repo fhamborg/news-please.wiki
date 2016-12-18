@@ -12,7 +12,7 @@ In the following sections we explain the program flow and the architecture of th
 
 Here is an overview of the program flow (this diagram is not an UML-diagram or similar, it is just for clarification on how the program works):
 
-![Program flow](./assets/draw.io/news-please-flowchart.png)
+![Program flow](https://cloud.githubusercontent.com/assets/18700166/21295091/ae13576e-c54d-11e6-9e48-c9b9b48e3fce.png)
 
 ###Starting the crawler
 
