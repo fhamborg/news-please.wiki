@@ -6,6 +6,6 @@ news-please is an open source, easy-to-use news crawler that extracts structured
 
 Here you will find all information you need to get news-please running and more. Please select what your interested in:  
 
-|       |      |   |
-| --------|---------|
-| [I am a user *(I want to get the tool running)*](user-guide)| [I am a developer *(I want to edit the source)*](developer-guide)|
+[I am a user *(I want to get the tool running)*](user-guide)
+
+[I am a developer *(I want to edit the source)*](developer-guide)
