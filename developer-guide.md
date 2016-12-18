@@ -103,4 +103,4 @@ Classes should only rely on classes which are stored in the same or child-direct
 
 ##Classes
 
-![class diagram](./assets/draw.io/news-please-class-diagram.png)
+![class diagram](https://cloud.githubusercontent.com/assets/18700166/21295090/ae11a2e8-c54d-11e6-922a-e7b136286730.png)
