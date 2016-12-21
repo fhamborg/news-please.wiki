@@ -142,7 +142,7 @@ The input file consists of one array called `base_urls` and each entry represent
 	]
 }
 ```
-
+### Direct URL download and extraction
 news-please also supports direct URL download, i.e., you can define a list of URLs each pointing to an actual article that should just be downloaded and extracted.
 ```
 # Furthermore this is first of all the actual config file, but as default just filled with examples.
