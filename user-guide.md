@@ -13,7 +13,7 @@ This guide helps users learn how to use and configure news-please.
 ## Basic setup
 news-please is a registered PyPi package and can be installed using pip. While news-please runs on both, Python 2.7+ and 3.x, we recommend  Python 3.5 and explain the setup for this version.
 
-###Windows systems
+### Windows systems
 Users of Windows systems may experience problems installing news-please with pip due to missing requirements. Therefore we have to install the required packages manually:
 
 * lxml:
@@ -36,13 +36,13 @@ Users of Windows systems may experience problems installing news-please with pip
 	
 	2. Execute the installer
 
-###Install news-please
+### Install news-please
 news-please is a registered PyPi package and can be installed via pip:
 ```
 sudo pip install news-please
 ```
 
-###Minimal configuration
+### Minimal configuration
 Before we can start a simple test run we have to check the configuration. news-please will automatically generate a config directory and files if the directory does not exist. The default location is `~/news-please/config`, which can be changed by providing a custom location using the `-c` parameter. 
 
 For our first test run we only look at the `[Elasticsearch]` section.
@@ -103,11 +103,11 @@ While it is possible to retrieve data stored in Elasticsearch without any specif
  
  5. Enter the address of your database and press `Connect`. Now you should be able to see the previously defined indices and the number of articles stored within them.
 
-##Optional arguments
+## Optional arguments
 
 news-please supports optional arguments that can be passed when starting the crawler. Start news-please with the `-h` parameter to see them.
 
-##Add own URLs
+## Add own URLs
 
 To add your own websites you have to either edit `sitelist.hjson`  or create a new file and register it within the configuration. Both files are located in config directory.
 
@@ -116,7 +116,7 @@ If you want to created a new input file you have to add the path to the `[Files]
 url_input_file_name = sitelist.hjson
 ```
 
-###sitelist.hjson
+### sitelist.hjson
 The input file consists of one array called `base_urls` and each entry represents one website to be crawled:
 ```
 {
