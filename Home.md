@@ -1,4 +1,4 @@
-#news-please wiki
+# news-please wiki
 
 Welcome to the news-please wiki!  
 
