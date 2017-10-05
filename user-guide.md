@@ -2,12 +2,12 @@
 
 This guide helps users learn how to use and configure news-please.
 
-* [Basic setup](#markdown-header-basic-setup)
-* [First test run](#markdown-header-first-test-run)
-* [Inspect results stored in Elastic Search](#markdown-header-inspect-results-stored-in-elastic-search)
-* [Optional arguments](#markdown-header-optional-arguments)
-* [Add own URLs](#markdown-header-add-own-urls)
-* [Advanced Configuration](#markdown-header-advanced-configuration)
+* [Basic setup](#basic-setup)
+* [First test run](#first-test-run)
+* [Inspect results stored in Elastic Search](#inspect-results-stored-in-elasticsearch)
+* [Optional arguments](#optional-arguments)
+* [Add own URLs](#add-own-urls)
+* [Advanced Configuration](#advanced-configuration)
 
 
 ## Basic setup
