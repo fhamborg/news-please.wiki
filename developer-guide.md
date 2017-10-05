@@ -1,26 +1,26 @@
-#news-please developer guide
+# news-please developer guide
 
 This explains the inner workings of news-please and is directed at developers and advanced users.
 In the following sections we explain the program flow and the architecture of this project.  
 
 
-* [Program flow](#markdown-header-program-flow)
-* [Files](#markdown-header-files)
-* [Classes](#markdown-header-classes)
+* [Program flow](#program-flow)
+* [Files](#files)
+* [Classes](#classes)
 
-##Program flow
+## Program flow
 
 Here is an overview of the program flow (this diagram is not an UML-diagram or similar, it is just for clarification on how the program works):
 
 ![Program flow](https://cloud.githubusercontent.com/assets/18700166/21295091/ae13576e-c54d-11e6-9e48-c9b9b48e3fce.png)
 
-###Starting the crawler
+### Starting the crawler
 
 After starting news-please, a number of crawlers will be started as sub processes. The number of processes started depends on the input (number of targets) and is limited by the [configuration](configuration#markdown-header-crawler)
 
 Each sub process calls `single_crawler.py` loading the settings defined for the crawler.
 
-###Scrapy - Spiders
+### Scrapy - Spiders
 
 As mentioned before, this project heavily relies on Scrapy 1.1, an easy modifiable crawler-framework. 
 The crawlers are implemented as Scrapy spideres located in the spider directory (`./newscrawler/crawler/spiders/`).
@@ -28,7 +28,7 @@ The crawlers are implemented as Scrapy spideres located in the spider directory 
 Right now there are multiple crawlers implemented. For further information on how which spider works, [read here](crawlers-and-heuristics#markdown-header-crawlers).
 
 
-###Heuristics
+### Heuristics
 
 We use multiple heuristics to detect whether a site is an article or not. All these heuristics are (and if you want to add some, these should be as well) located in `./newscrawler/helpers/heuristics.py`.
 
@@ -40,14 +40,14 @@ More background information about the heuristics can be found [here](crawlers-an
 
 For further information, read the [[Heuristics]-Section of the Configuration page](configuration#markdown-header-heuristics).
 
-###Scrapy - Pipelines
+### Scrapy - Pipelines
 
 Sites that passed the heuristics (from now on called articles) are passed to pipelines. Disabling, enabling and the order of pipelines can be set in in the `[Scrapy]`-section of the `newscrawler.cfg`.
 
 news-please offers several [pipeline modules](pipeline) to filter, edit and save scraped articles. If your interested in developing your own make sure to add them to `pipelines.py`.
 
 
-##Files
+## Files
 
 Our file structure has a simple file-hierarchy.
 Classes should only rely on classes which are stored in the same or child-directories.
@@ -101,6 +101,6 @@ Classes should only rely on classes which are stored in the same or child-direct
 
 \[1\]: These files are empty but required because otherwise python would not recognize these directories as packages.
 
-##Classes
+## Classes
 
 ![class diagram](https://cloud.githubusercontent.com/assets/18700166/21295090/ae11a2e8-c54d-11e6-922a-e7b136286730.png)
