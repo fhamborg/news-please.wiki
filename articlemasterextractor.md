@@ -2,10 +2,10 @@
 
 This guide explains the functionality of the ArticleMasterExtractor, the incorporated Extractors and the architecture.  
 
-* [Functionality](#markdown-header-functionality)  
-* [Architecture](#markdown-header-architecture)  
-* [Extractors](#markdown-header-extractors)
-* [Comparer](#markdown-header-comparer)
+* [Functionality](#functionality)  
+* [Architecture](#architecture)  
+* [Extractors](#extractors)
+* [Comparer](#comparer)
 
 ##Functionality
 The ArticleMasterExtractor bundles several tools into one pipeline module in order to extract meta data from raw articles. Based on the html response of the processed pipeline item it extracts:
