@@ -2,31 +2,31 @@
 
 This section explains the different crawlers and heuristics implemented in news-please.
 
-* [Crawers](#markdown-header-crawlers)
-	* [Download crawler](#markdown-header-download-crawler)
-	* [RSS crawler](#markdown-header-rss-crawler)
-	* [Sitemap crawler](#markdown-header-sitemap-crawler)
-	* [Recursive crawler](#markdown-header-recursive-crawler)
-	* [Recursive sitemap crawler](#markdown-header-recursive-sitemap-crawler)
+* [Crawers](#crawlers)
+    * [Download crawler](#download-crawler)
+    * [RSS crawler](#rss-crawler)
+    * [Sitemap crawler](#sitemap-crawler)
+    * [Recursive crawler](#recursive-crawler)
+    * [Recursive sitemap crawler](#recursive-sitemap-crawler)
 
-* [Heuristics](#markdown-header-heuristics)
-	* [Og-type](#markdown-header-og-type)
-	* [Linked headlines](#markdown-header-linked-headlines)
-	* [Self linked headlines](#markdown-header-self-linked-headlines)
-	* [Is not from subdomain](#markdown-header-is-not-from-subdomain)
+* [Heuristics](#heuristics)
+    * [Og-type](#og-type)
+    * [Linked headlines](#linked-headlines)
+    * [Self linked headlines](#self-linked-headlines)
+    * [Is not from subdomain](#is-not-from-subdomain)
 
-##Crawlers
+## Crawlers
 news-please provides multiple scrapers, this part explains their function and when to use them.
-Crawlers can be set global in the [`newscrawler.cfg`](configuration#markdown-header-crawler) or for a specific website in [`input_data.hjson`](user-guide#markdown-header-add-own-urls).
+Crawlers can be set global in the [`newscrawler.cfg`](configuration#crawler) or for a specific website in [`input_data.hjson`](user-guide#add-own-urls).
 ###Download crawler 
 
 * Class name: `"Download"`  
 
 *  Functionality:   
 All this crawler does is crawling the specified urls. For this crawler, the input .json file can contain a list of urls: 
-	```
-	"url":["http://example.com/1", "http://example.com/2"]
-	```
+    ```
+    "url":["http://example.com/1", "http://example.com/2"]
+    ```
 
 *  Requirements:  
 This spider should work on any given url.
@@ -34,7 +34,7 @@ This spider should work on any given url.
 * Use case:    
 Only when an exact page is needed, for testing purposes mostly.
 
-###RSS crawler 
+### RSS crawler 
 * Class name: `"RssCrawler"`  
 
 * Functionality:  
@@ -51,7 +51,7 @@ This spider starts on the given url, extracts the site's rss feed, parses the fo
   
     Since only the latest articles are listed in the rss feed, this crawler should be executed at a high frequency (daemonize).
 
-###Sitemap crawler
+### Sitemap crawler
 * Class name: `"SitemapCrawler"`  
 
 * Functionality:  
@@ -66,7 +66,7 @@ The spider finds every article that is listed in the sitemap. There's no guarant
 * Use case:  
 This spider is pretty fast for crawling an entire domain. Thus, it should be used whenever possible.
 
-###Recursive crawler
+### Recursive crawler
 * Class name: `"RecursiveCrawler"`  
 
 * Functionality:  
@@ -83,7 +83,7 @@ The spider finds every article that can be accessed by following links from the 
 * Use case:  
 This spider takes a long time since it crawls a lot of hrefs that point to invalid pages, off-domain-pages and already crawled pages. Thus, it should only be used when the SitemapCrawler fails.
 
-###Recursive sitemap crawler
+### Recursive sitemap crawler
 * Class name: `"RecursiveSitemapCrawler"`  
 
 * Functionality:  
@@ -103,8 +103,8 @@ This spider should work on any given webpage that does have a robots.txt and lis
 This spider is about as slow as the recursive crawler since it crawls a lot of hrefs that point to invalid pages, off-domain-pages and already crawled pages. It might find more articles than any other crawler and should only be used if completeness is the most important.
 
 
-##Heuristics
-Heuristics are used to detect if a website contains an article and should be passed to the pipeline. It is possible to set the used heuristics global in [`newscrawler.cfg`](configuration#markdown-header-heuristics), but overwriting these default settings in the [`input_data.hjson`](user-guide#markdown-header-add-own-urls)  file for each target should produce better results.
+## Heuristics
+Heuristics are used to detect if a website contains an article and should be passed to the pipeline. It is possible to set the used heuristics global in [`newscrawler.cfg`](configuration#heuristics), but overwriting these default settings in the [`input_data.hjson`](user-guide#add-own-urls)  file for each target should produce better results.
 
 ## og type
 * Heuristic name: `"og_type"`  
@@ -131,7 +131,7 @@ In fact, every news-website uses this "tagging". So this is a minimum requiremen
 Check how many `<h1>`, `<h2>`, `<h3>`, `<h4>`, `<h5>` and `<h6>` are on a site and how many of them contain an `<a href>`.
 
 * Implementation:  
-Return a ratio: linked-headlines divided by headlines. There is a setting in [newscrawler.cfg](configuration#markdown-header-heuristics) disabling the heuristic if a site doesn't contain enough headlines.
+Return a ratio: linked-headlines divided by headlines. There is a setting in [newscrawler.cfg](configuration#heuristics) disabling the heuristic if a site doesn't contain enough headlines.
 
 * Outcome:  
 News aggregation-sites normally contain a linked-headlines ratio near 1. These will successfully be filtered out. Some sites will still remain. _This heuristic still needs testing.__
