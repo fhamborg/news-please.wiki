@@ -3,8 +3,8 @@
 This guide explains `config.py`and how the different configuration files are read.  
 `config.py` contains two classes:
 
- * [CrawlerConfig](#CrawlerConfig)
- * [JsonConfig](#JsonConfig)
+ * [CrawlerConfig](#crawlerconfig)
+ * [JsonConfig](#jsonconfig)
 
 Both of them are singleton-classes and have "special" initialisations, all getters of the classes return deepcopies of the objects.  
 
