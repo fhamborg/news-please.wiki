@@ -10,7 +10,7 @@ This section explains the different pipeline modules and their configuration.
     * [Date filter](#date-filter)
     * [HTML code handling](#html-code-handling)
   
-* [Storage](#Storage)
+* [Storage](#storage)
     * [Local storage](#local-storage)  
   * [Elasticsearch storage](#elasticsearch-storage)  
     * [MySQL storage](#mysql-storage)  
