@@ -3,7 +3,6 @@
 This section explains the different crawlers and heuristics implemented in news-please.
 
 * [Crawers](#crawlers)
-    * [Download crawler](#download-crawler)
     * [RSS crawler](#rss-crawler)
     * [Sitemap crawler](#sitemap-crawler)
     * [Recursive crawler](#recursive-crawler)
