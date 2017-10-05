@@ -7,7 +7,7 @@ This guide explains the functionality of the ArticleMasterExtractor, the incorpo
 * [Extractors](#extractors)
 * [Comparer](#comparer)
 
-##Functionality
+## Functionality
 The ArticleMasterExtractor bundles several tools into one pipeline module in order to extract meta data from raw articles. Based on the html response of the processed pipeline item it extracts:
 
 * author
@@ -18,25 +18,25 @@ The ArticleMasterExtractor bundles several tools into one pipeline module in ord
 * top image
 * used language
 
-##Architecture  
+## Architecture  
 ![ArticleMasterExtractor class diagram](https://cloud.githubusercontent.com/assets/18700166/21295088/ae0fd27e-c54d-11e6-856a-3f9a0e36735f.png)
 
-###Extractor  
+## Extractor  
 This is the main class of the module. Based on the Array passed at initialization, it initializes the extractors, a `Cleaner` and a `Comparer`.
 
-###AbstractExtractor  
+## AbstractExtractor  
 This abstract class defines the basic structure of extractors. Each extractor has to implement `AbstractExtractor` with the `extract(NewscrawlerItem)` returning an `ArticleCandidate` holding its results. 
 If you want to implement your own extractor simply add a new module to `/extractor/extractors` including an implementation of `AbstractExtractor`.
 
 
 
-###Cleaner
+### Cleaner
 This class provides preprocessing, cleaning the intermediate results from unnecessary white-spaces, HTML-tags etc..
 
-###Comparer
+### Comparer
 Compares the results and creates an `ArticleCandidate` holding the best results.
 
-##Files
+## Files
 
 * `km4_extractor/`  
     * `__init__.py` (empty[1])  
@@ -66,8 +66,8 @@ Compares the results and creates an `ArticleCandidate` holding the best results.
 
 [1]: These files are empty but required because otherwise python would not recognize these directories as packages.
 
-##Extractors
-###DateExtractor
+## Extractors
+### DateExtractor
 * Module name: `date_extractor`  
 
 * Description:  
@@ -77,7 +77,7 @@ It looks at the URL, JSON data, meta tags as well as html tags in order to extra
 * Extraction features:
     * publish date
 
-###LangDetect
+### LangDetect
 * Module name: `lang_detect_extractor`  
 
 * Description:  
@@ -87,7 +87,7 @@ As input it uses the largest connected body of text.
 * Extraction features:
     * language
 
-###NewspaperExtractor
+### NewspaperExtractor
 * Module name: `newspaper_extractor`  
 
 * Description:  
@@ -104,7 +104,7 @@ This extractor takes advantage of Newspaper, a tool authored and maintained by L
      * top image
      * language
 
-###ReadabilityExtractor
+### ReadabilityExtractor
 * Module name: `readability_extractor`  
 
 * Description:  
@@ -114,19 +114,20 @@ This extractor takes advantage of Readability, extracting features based on html
      * article title 
      * article description
 
-##Comparer  
+## Comparer  
 There is a comparer for every extracted data content. In the following, there is a small description of the idea how the comparers work.
-###ComparerText
+
+### ComparerText
 After excluding texts with less than 15 words, the comparer compares every text with every other text by creating a cross product. Furthermore, it splits the string into words which form a set. It then calculates a score for two extracted texts (sets) which divides the amount of elements of the symmetric difference by the amount of elements in the intersection which is multiplied by two (because every word that exists in both text is counted only once in the intersection). The result is subtracted from one. This means that words that are completely equal have a score of one. The more words are in the symmetric difference, the less equal the texts are and the lower the score is. It then checks which texts have the highest score and returns the one from newspaper or the longer one.
 ###ComparerDescription
 This comparer is primitive. If there is an extraction by newspaper, return it. If not, return other extraction if possible.
-###ComparerTitle
+### ComparerTitle
 In order to compare each title with any other title, the comparer creates a cartesian product. If two titles match, the string is saved in a list. After comparing every title it counts which one has the most matches and returns it. In case, no title is found this way, the comparer searches for the shortest title. If there are any matches between titles, the comparer would start his search in the list with the matched titles. Otherwise it will start with the list where all extracted titles are saved. This method searches for the shortest title because the page title, which contains mostly a tag from the website (e.g. Title - BBC News) is often extracted instead of the title of the article. In view of the fact that this happens much more often than a partially extracted title, this is a useful method.
-###ComparerTopimage
+### ComparerTopimage
 This comparer is primitive. If there is an extraction by newspaper, return it. If not, return other extraction if possible.
-###ComparerDate
+### ComparerDate
 This comparer is primitive. If there is an extraction by dateExtractor, return it. If not, return other extraction if possible.
-###ComparerLanguage
+### ComparerLanguage
 The comparer saves every extracted language in a list and counts how often each language was extracted. The language which occurs most frequently will be returned. In case, there are two or more languages which occure most frequently, the one occuring first in the list would be returned. This "random" method is used for the fact that it is difficult to find the correct language through further criteria. If each language occurs equally often the one being extracted by Newspaper would be returned. This is due to the reason that Newspaper extracts the language tag which is contained in the html file, making this a very accurate method.
-###ComparerAuthor
+### ComparerAuthor
 This comparer is primitive. If there is an extraction by newspaper, return it. If not, return other extraction if possible.
