@@ -3,8 +3,8 @@
 This guide explains `config.py`and how the different configuration files are read.  
 `config.py` contains two classes:
 
- * [CrawlerConfig](#markdown-header-CrawlerConfig)
- * [JsonConfig](#markdown-header-JsonConfig)
+ * [CrawlerConfig](#CrawlerConfig)
+ * [JsonConfig](#JsonConfig)
 
 Both of them are singleton-classes and have "special" initialisations, all getters of the classes return deepcopies of the objects.  
 
@@ -27,7 +27,7 @@ cfg = CrawlerConfig.get_instance()
 cfg.setup(<FILEPATH>)
 ```
 
-Further usage (in any file that is called after the first instanciation):
+Further usage (in any file that is called after the first instantiation):
 ```python
 cfg = CrawlerConfig.get_instance()
 ```
