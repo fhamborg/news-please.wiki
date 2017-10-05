@@ -6,7 +6,7 @@ This section explains the different pipeline modules and their configuration.
 * [Processing](#processing)
     * [ArticleMasterExtractor](#articlemasterextractor)
 
-* [Filter](#Filter)
+* [Filter](#filter)
     * [Date filter](#date-filter)
     * [HTML code handling](#html-code-handling)
   
