@@ -1,16 +1,16 @@
 # news-please configuration
 This guide focuses on the extensive configuration possibilities of news-please and explains all sections of the configuration file `config.cfg`.
 
-* [Structure and syntax](#markdown-header-structure-and-syntax)  
-* [Sections](#markdown-header-sections)  
-    * [Crawler](#markdown-header-crawler)  
-    * [Heuristics](#markdown-header-heuristics)  
-    * [Files](#markdown-header-files)  
-    * [MySQL](#markdown-header-mysql)  
-    * [Elasticsearch](#markdown-header-elasticsearch)  
-    * [ArticleMasterExtractor](#markdown-header-articlemasterextractor)  
-    * [DateFilter](#markdown-header-datefilter)  
-    * [Scrapy](#markdown-header-scrapy)  
+* [Structure and syntax](#structure-and-syntax)  
+* [Sections](#sections)  
+    * [Crawler](#crawler)  
+    * [Heuristics](#heuristics)  
+    * [Files](#files)  
+    * [MySQL](#mysql)  
+    * [Elasticsearch](#elasticsearch)  
+    * [ArticleMasterExtractor](#articlemasterextractor)  
+    * [DateFilter](#datefilter)  
+    * [Scrapy](#scrapy)  
 	
 ## Structure and Syntax
 `config.cfg` holds the  settings for all the different scraper, heuristics and pipelines.
@@ -57,10 +57,10 @@ string_string_True = "True" # This would become a string as well. The quotation-
 ## Sections
 ###Crawler
 The crawler section provides the default-settings for all sites.
-These settings can often be overwritten per site in the [`input_data.hjson`](user-guide#markdown-header-add-own-urls).
+These settings can often be overwritten per site in the [`input_data.hjson`](user-guide#add-own-urls).
 
  * `default`: (string)  
-The default crawler to be used. All the implemented crawlers can be found [here](crawlers-and-heuristics#markdown-header-crawlers).
+The default crawler to be used. All the implemented crawlers can be found [here](crawlers-and-heuristics#crawlers).
 
  * `fallbacks`: (dict containing strings)  
 All crawlers check if a site is compatible. If a site is incompatible a defined fallback will be checked. <br /> 
@@ -101,7 +101,7 @@ If True, any SitemapCrawler will try to crawl on the sitemap of the given domain
 
 ###Heuristics
 This section provides the default-settings on heuristics and how they should be used.
-These settings are often overwritten per site in [`input_data.hjson`](user-guide#markdown-header-add-own-urls).  
+These settings are often overwritten per site in [`input_data.hjson`](user-guide#add-own-urls).  
 
 * `enabled_heuristics`: (dict, containing mixed types)  
 This option sets the default heuristics used to detect sites containing an article.
@@ -120,7 +120,7 @@ Acceptable conditions are strings that may contain one equality operator (`<`, `
 
     Default: `enabled_heuristics = {"og_type": True, "linked_headlines": "<=0.65", "self_linked_headlines": "<=0.56"}`
    
-    For all implemented heuristic and their supported conditions see [heuristics](crawlers-and-heuristics#markdown-header-heuristics).  
+    For all implemented heuristic and their supported conditions see [heuristics](crawlers-and-heuristics#heuristics).  
 
  * `pass_heuristics_condition`: (string)  
 This string holds a boolean expression defining the evaluation of the used heuristics. After all heuristics are tested and returned `True` or `False`, this expression will be checked.  
@@ -130,7 +130,7 @@ This string holds a boolean expression defining the evaluation of the used heuri
     Default: `og_type and (self_linked_headlines or linked_headlines) `
 
  * `min_headlines_for_linked_test`: (int)  
-This option is for the [`linked_headlines`](crawlers-and-heuristics#markdown-header-linked-headlines)-heuristic and cannot be overwritten by `input_data.hjson`. This option disables the heuristic (returns `True`) if a site doesn't contain enough headlines.
+This option is for the [`linked_headlines`](crawlers-and-heuristics#linked-headlines)-heuristic and cannot be overwritten by `input_data.hjson`. This option disables the heuristic (returns `True`) if a site doesn't contain enough headlines.
 
 ###Files
 This section is responsible for paths to the input files as well as the output files.
@@ -141,7 +141,7 @@ Toggles between either using the path to `start_processes.py` (True) or the path
     This does not work for this config's 'Scrapy' section which is always relative to the dir the start_processes.py script is called from.
 
 * `url_input`: (string)  
-The location of the [`input_data.hjson`](user-guide#markdown-header-add-own-urls) file.  
+The location of the [`input_data.hjson`](user-guide#add-own-urls) file.  
 
 * `local_data_directory`: (string)  
 The savepath of the files which will be downloaded. The save-path provides many the following interpolation options:  
@@ -203,7 +203,7 @@ Mapping used for the articles stored in Elasticsearch. The mapping declares the 
 This section holds the settings for the ArticleMasterExtractor responsible for the extraction of meta data from raw html responses.
 
  * `extractors`: (list of strings)  
-A list of extractors used to process the scraped websites and extract the data. For a list of all implemented extractors visit [ArticleMasterExtractor](pipeline-modules/ArticleMasterExtractor#markdown-header-extractors).
+A list of extractors used to process the scraped websites and extract the data. For a list of all implemented extractors visit [ArticleMasterExtractor](pipeline-modules/ArticleMasterExtractor#extractors).
 
      Default: `extractors = ['newspaper_extractor', 'readability_extractor', 'date_extractor', 'lang_detect_extractor']`
 
@@ -228,5 +228,3 @@ This section is a replacement for the settings.py provided by scrapy. You can ju
 Holds the path to the pipeline modules used and their position in the pipeline as key. The possible positions range from 0 to 1000 and the module with the lowest position is executed first.  
 
     A list of all pipeline modules can be found [here](pipeline).
-
-
