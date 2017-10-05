@@ -55,7 +55,7 @@ string_string_True = "True" # This would become a string as well. The quotation-
 ```
 
 ## Sections
-###Crawler
+### Crawler
 The crawler section provides the default-settings for all sites.
 These settings can often be overwritten per site in the [`input_data.hjson`](user-guide#add-own-urls).
 
@@ -99,7 +99,7 @@ URLs which match the following regex are ignored for recursive crawling.
  * `sitemap_allow_subdomains`: (bool)  
 If True, any SitemapCrawler will try to crawl on the sitemap of the given domain including subdomains instead of a domain's main sitemap.
 
-###Heuristics
+### Heuristics
 This section provides the default-settings on heuristics and how they should be used.
 These settings are often overwritten per site in [`input_data.hjson`](user-guide#add-own-urls).  
 
@@ -132,7 +132,7 @@ This string holds a boolean expression defining the evaluation of the used heuri
  * `min_headlines_for_linked_test`: (int)  
 This option is for the [`linked_headlines`](crawlers-and-heuristics#linked-headlines)-heuristic and cannot be overwritten by `input_data.hjson`. This option disables the heuristic (returns `True`) if a site doesn't contain enough headlines.
 
-###Files
+### Files
 This section is responsible for paths to the input files as well as the output files.
 
 * `relative_to_start_processes_file`: (bool)  
@@ -167,7 +167,7 @@ The savepath of the files which will be downloaded. The save-path provides many 
  * `format_relative_path`: (bool)  
 Toggles whether leading `./` or `.\` from above local_data_directory should be removed when saving the path into the Database. If true `./data` would become `data`
 
-###MySQL
+### MySQL
  * `host`: (string)  
 The host of the database.
 
@@ -183,7 +183,7 @@ The username to connect to the database.
  * `password`: (string)  
 The password matching the user to connect to the database. If your password consists of only numbers enclose it in quotes to ensure it is handled as a string, e.g `password = '123456'`. 
 
-###Elasticsearch
+### Elasticsearch
  * `host`: (string)  
 The host of the database.
 
@@ -199,7 +199,7 @@ Index used to store older versions of articles hold in `index_current`.
 * `mapping`: (string)  
 Mapping used for the articles stored in Elasticsearch. The mapping declares the types, format and how the values are indexed for each field. For more information about mapping in Elasticsearch visit this [guide](https://www.elastic.co/guide/en/elasticsearch/guide/current/mapping-analysis.html).
 
-###ArticleMasterExtractor
+### ArticleMasterExtractor
 This section holds the settings for the ArticleMasterExtractor responsible for the extraction of meta data from raw html responses.
 
  * `extractors`: (list of strings)  
@@ -207,7 +207,7 @@ A list of extractors used to process the scraped websites and extract the data. 
 
      Default: `extractors = ['newspaper_extractor', 'readability_extractor', 'date_extractor', 'lang_detect_extractor']`
 
-###DateFilter
+### DateFilter
 This section holds the settings for the DateFilter module, the module filters articles based on their publish date and a given time interval.
 
 * `start_date`: (string)  
@@ -221,7 +221,7 @@ It is also possible to set this variable to `None` creating a half-bounded inter
 * `strict_mode`: (bool)  
 Enables strict mode, this will filter all articles without a publishing date.
 
-###Scrapy
+### Scrapy
 This section is a replacement for the settings.py provided by scrapy. You can just paste all the scrapy-settigns here. A list of options can be found [here](http://doc.scrapy.org/en/1.1/topics/settings.html#built-in-settings-reference). ***These settings will be applied to all crawlers.***  
 
  * `ITEM_PIPELINES`: (dict string:int)  
