@@ -1,6 +1,6 @@
 # news-please user guide
 
-This guide helps users learn how to use and configure news-please. This guide describes running news-please in CLI mode (with full crawling and extraction). If you want to programmatically use news-please within your Python project, or if you want to extract articles from commoncrawl.org, please refer to the [README.md](https://github.com/fhamborg/news-please/blob/master/README.md)
+This guide helps users learn how to use and configure news-please. This guide describes running news-please in CLI mode (with full crawling and extraction). If you want to programmatically use news-please within your Python project, or if you want to extract articles from commoncrawl.org, please refer to the [README.md](https://github.com/fhamborg/news-please/blob/master/README.md).
 
 * [Basic setup](#basic-setup)
 * [First test run](#first-test-run)
