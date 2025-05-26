@@ -11,6 +11,6 @@ python -m build
 python -m twine upload dist/*
 git tag -a v1.0.3
 git push origin v1.0.3
-rm -rf dist/* ; rm -rf NewsSentiment.egg-info/*
+rm -rf dist/* ; rm -rf news_please.egg-info/*
 ```
 
