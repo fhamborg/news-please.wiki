@@ -9,6 +9,7 @@ Open setup.py and change the version, e.g. version = 1.0.3
 ```
 python -m build
 python -m twine upload dist/*
-rm -rf dist/* ; rm -rf news_please.egg-info/*
+find dist -mindepth 1 -delete
+find news_please.egg-info -mindepth 1 -delete
 ```
 
