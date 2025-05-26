@@ -4,13 +4,14 @@ You need to have pythons build and twine package installed. (python3 -m pip inst
 
 In the root-directory of the repository:
 
-Open setup.cfg and change the version, e.g. version = 1.0.3
+Open setup.py and change the version, e.g. version = 1.0.3
 
 ```
+export NPVERSION=v1.0.3 # CHANGE THIS
 python -m build
 python -m twine upload dist/*
-git tag -a v1.0.3
-git push origin v1.0.3
+git tag -a $NPVERSION
+git push origin $NPVERSION
 rm -rf dist/* ; rm -rf news_please.egg-info/*
 ```
 
