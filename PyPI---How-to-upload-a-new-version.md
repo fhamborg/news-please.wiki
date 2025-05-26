@@ -7,11 +7,8 @@ In the root-directory of the repository:
 Open setup.py and change the version, e.g. version = 1.0.3
 
 ```
-export NPVERSION=v1.0.3 # CHANGE THIS
 python -m build
 python -m twine upload dist/*
-git tag -a $NPVERSION
-git push origin $NPVERSION
 rm -rf dist/* ; rm -rf news_please.egg-info/*
 ```
 
